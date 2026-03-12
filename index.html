@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Aviator Extreme Pro</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white;}
+header{display:flex;justify-content:space-between;align-items:center;background:#020617;padding:15px;}
+header h1{color:#22c55e;font-size:22px;}
+nav button{margin-left:10px;padding:8px 14px;background:#22c55e;border:none;border-radius:6px;color:white;cursor:pointer;}
+.container{max-width:1000px;margin:auto;padding:20px;}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px;text-align:center;}
+.btn{background:#22c55e;border:none;padding:12px 18px;border-radius:6px;color:white;cursor:pointer;margin:5px;}
+.hidden{display:none;}
+.ticker{background:#020617;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:14px;border-top:1px solid #334155;border-bottom:1px solid #334155;}
+.ticker span{display:inline-block;padding-left:100%;animation:ticker 15s linear infinite;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+.footer{text-align:center;padding:20px;color:#94a3b8;}
+.vip-counter{background:#1e293b;text-align:center;padding:12px;font-size:20px;margin-bottom:15px;border-radius:10px;}
+.multiplier{font-size:48px;color:#22c55e;margin:20px 0;}
+.cashout{color:#facc15;font-weight:bold;margin:10px 0;}
+canvas{display:block;margin:auto;background:black;border-radius:10px;margin-top:15px;}
+video{width:100%;border-radius:10px;margin-top:15px;}
+img{width:100%;border-radius:10px;margin-top:15px;}
+input{width:90%;padding:8px;border-radius:6px;border:none;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Africa Aviator Extreme Pro</h1>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('simulator')">Simulator</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+</header>
+
+<div class="ticker">
+<span id="subscriberTicker"></span>
+</div>
+
+<div class="container">
+
+<div id="home">
+  <div class="vip-counter">
+    VIP Members Online: <span id="vipCount">150</span>
+  </div>
+  <div class="card">
+    <h2>Welcome to Africa Aviator Community</h2>
+    <p>Join thousands of Aviator players sharing strategies and updates across Africa.</p>
+    <img src="assets/banner.png" alt="Aviator Banner">
+    <video controls autoplay muted loop>
+      <source src="assets/plane.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="https://wa.me/254741216552"><button class="btn">Contact WhatsApp</button></a>
+    <a href="https://whatsapp.com/channel/0029VbBw9Mm8vd1Gv1wwVd1r"><button class="btn">WhatsApp Channel</button></a>
+    <a href="https://t.me/+3Hz-BIccbYVmMTI8"><button class="btn">Telegram Channel</button></a>
+  </div>
+</div>
+
+<div id="simulator" class="hidden">
+  <div class="card">
+    <h3>Live Crash Multiplier</h3>
+    <div class="multiplier" id="multiplier">×1.00</div>
+    <div class="cashout" id="cashout">Cash Out: --</div>
+    <canvas id="planeCanvas" width="400" height="250"></canvas>
+    <button class="btn" onclick="startRound()">Start Round</button>
+  </div>
+</div>
+
+<div id="admin" class="hidden">
+  <div class="card">
+    <h3>Admin Login</h3>
+    <input id="email" placeholder="Email"><br>
+    <input id="pass" type="password" placeholder="Password"><br>
+    <button class="btn" onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+  <div id="panel" class="card hidden">
+    <h3>Post Update</h3>
+    <input id="newUpdate" placeholder="Write update">
+    <button class="btn" onclick="postUpdate()">Post</button>
+    <ul id="updateList"></ul>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Africa Aviator Community
+</div>
+
+<script>
+// Subscribers ticker
+const subscriberNames=["Edwin","Mercy","Esther","Freddy","Emanuel","Thabo","Neo","Kgosi","Bontle","Tshepo"];
+document.getElementById("subscriberTicker").innerHTML=subscriberNames.map(n=>`${n} joined • `).join("");
+
+// VIP counter
+let vipCount=150;
+setInterval(()=>{vipCount+=Math.floor(Math.random()*3); document.getElementById("vipCount").innerText=vipCount;},2000);
+
+// Admin
+let updates=[];
+const adminEmail="kevinkipkorir212001@gmail.com";
+const adminPass="462355";
+function login(){
+  let e=document.getElementById("email").value;
+  let p=document.getElementById("pass").value;
+  if(e===adminEmail && p===adminPass){
+    document.getElementById("panel").classList.remove("hidden");
+    document.getElementById("loginMsg").innerText="Admin logged in";
+    renderUpdates();
+  }else{document.getElementById("loginMsg").innerText="Wrong login";}
+}
+function postUpdate(){
+  let u=document.getElementById("newUpdate").value;
+  if(u.trim()!==""){updates.unshift(u); renderUpdates(); document.getElementById("newUpdate").value="";}
+}
+function renderUpdates(){
+  let ul=document.getElementById("updateList");
+  ul.innerHTML="";
+  updates.forEach(u=>{let li=document.createElement("li"); li.innerText=u; ul.appendChild(li);});
+}
+
+// Navigation
+function show(page){
+  ["home","simulator","admin"].forEach(p=>document.getElementById(p).classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+
+// Crash Simulator
+const multiplierEl=document.getElementById("multiplier");
+const cashoutEl=document.getElementById("cashout");
+let crashMultiplier=0, running=false;
+function startRound(){
+  if(running) return;
+  running=true;
+  crashMultiplier=1;
+  cashoutEl.innerText="Cash Out: --";
+  let crashPoint=Math.random()*10+2;
+  const interval=setInterval(()=>{
+    crashMultiplier+=0.05;
+    multiplierEl.innerText="×"+crashMultiplier.toFixed(2);
+    if(crashMultiplier>=crashPoint){
+      multiplierEl.innerText="×"+crashPoint.toFixed(2)+" (CRASH)";
+      clearInterval(interval);
+      running=false;
+    }
+  },100);
+}
+
+// Plane animation
+const canvas=document.getElementById("planeCanvas");
+const ctx=canvas.getContext("2d");
+let x=20, y=200;
+function animatePlane(){
+  ctx.clearRect(0,0,400,250);
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  ctx.arc(x,y,10,0,Math.PI*2);
+  ctx.fill();
+  x+=2; y-=0.6;
+  if(x>400){ x=20; y=200; }
+  requestAnimationFrame(animatePlane);
+}
+animatePlane();
+</script>
+
+</body>
+</html>
